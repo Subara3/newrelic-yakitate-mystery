@@ -44,7 +44,8 @@ cp .env.example .env     # NEW_RELIC_LICENSE_KEY（INGEST - LICENSE）を入れ�
 node --env-file=.env app.js          # パン屋
 node customers.js                    # お客ボット（別のターミナル）
 node culprit.js 6 30                 # 事件6を30分仕込む
-# 証拠を取り直すときは .env に NEW_RELIC_USER_KEY と NEW_RELIC_ACCOUNT_ID も入れて
+# .env に NEW_RELIC_USER_KEY を入れると、事件3のデプロイが「変更の追跡（Change Tracking）」に記録されます
+# 証拠を取り直すときは NEW_RELIC_ACCOUNT_ID も入れて
 node --env-file=.env capture.js 6
 ```
 

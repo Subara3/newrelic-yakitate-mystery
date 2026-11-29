@@ -19,9 +19,21 @@ function readCulprit() {
   const v = culprit.version || '1.4.1';
   if (v !== lastVersion) {   // 版が変わったらデプロイの記録を残す（アリバイの証拠になる）
     lastVersion = v;
-    if (NR) NR.recordCustomEvent('BakeryDeploy', { version: v });
+    markDeploy(v);
     log.info({ version: v }, 'デプロイしました');
   }
+}
+// New Relic の「変更の追跡（Change Tracking）」にデプロイを記録する。APMのグラフに縦線のマーカーが入り、
+// NRQL では FROM Deployment で引ける。NerdGraph を呼ぶので User キー（NEW_RELIC_USER_KEY）が要る
+async function markDeploy(version) {
+  const key = process.env.NEW_RELIC_USER_KEY; if (!key) return;
+  const gql = async (query) => (await (await fetch('https://api.newrelic.com/graphql', { method: 'POST', headers: { 'content-type': 'application/json', 'API-Key': key }, body: JSON.stringify({ query }) })).json());
+  try {
+    const name = process.env.NEW_RELIC_APP_NAME || 'yakitate-bakery';
+    const found = await gql(`{actor{entitySearch(query:"name = '${name}' AND domain = 'APM'"){results{entities{guid}}}}}`);
+    const guid = found.data?.actor?.entitySearch?.results?.entities?.[0]?.guid; if (!guid) return;
+    await gql(`mutation{changeTrackingCreateDeployment(deployment:{entityGuid:"${guid}",version:"${version}",user:"pan-dev"}){deploymentId}}`);
+  } catch (e) { log.warn({ err: e.message }, 'デプロイの記録に失敗しました'); }
 }
 readCulprit(); setInterval(readCulprit, 2000);
 const on = (k) => Boolean(culprit[k]);

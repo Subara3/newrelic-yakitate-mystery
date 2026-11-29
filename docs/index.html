@@ -479,7 +479,7 @@ function chart(e) {
       return `<text x="0" y="${i * (bh + 7) + 13}" font-size="10">${esc(short(r.facet ?? '').slice(0, 16))}</text>
       <rect class="grow" style="animation-delay:${i * 60}ms" x="108" y="${i * (bh + 7)}" width="${w.toFixed(1)}" height="${bh}" rx="2" fill="${COLORS[i % 5]}"/><text x="${113 + w}" y="${i * (bh + 7) + 13}" font-size="10">${fmt(r[k])}</text>`; }).join('')}</svg>`;
   }
-  return `<table style="font-family:var(--pix);font-size:12px;width:100%;border-collapse:collapse">${e.results.slice(0, 6).map((r) => `<tr style="border-bottom:1px dashed #2a1d1233"><td style="padding:3px 6px 3px 0">${r.timestamp ? hm(r.timestamp / 1000) : ''}</td><td>${esc(Object.entries(r).filter(([k]) => k !== 'timestamp').map(([k, v]) => `${k} ${v}`).join(' '))}</td></tr>`).join('')}</table>`;
+  return `<table style="font-family:var(--pix);font-size:12px;width:100%;border-collapse:collapse">${e.results.slice(0, 6).map((r) => `<tr style="border-bottom:1px dashed #2a1d1233"><td style="padding:3px 6px 3px 0">${r.timestamp ? hm(r.timestamp / 1000) : ''}</td><td>${r.version ? `<b>${esc(r.version)}</b> ` : ''}${esc(Object.entries(r).filter(([k]) => k !== 'timestamp' && k !== 'version').map(([k, v]) => k === 'description' ? v : `${k} ${v}`).join(' '))}</td></tr>`).join('')}</table>`;
 }
 function summary(e) {
   if (!e.results.length) return 'この時間帯には、記録が1件もありません。';

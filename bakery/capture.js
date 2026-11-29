@@ -28,11 +28,18 @@ const clean = (rows) => rows.map((o) => Object.fromEntries(Object.entries(o).fil
   const until = new Date(env.endedAt ? new Date(env.endedAt).getTime() + 5 * 60000 : Date.now());
   const fmt = (d) => `'${d.toISOString().replace('T', ' ').slice(0, 19)}' WITH TIMEZONE 'UTC'`;
   const out = { case: env.case, report: env.report, since: since.toISOString(), until: until.toISOString(), evidence: [] };
-  for (const e of EVIDENCE) {
-    const q = e.nrql.replace('{SINCE}', `'${since.toISOString().replace('T', ' ').slice(0, 19)}'`).replace('{UNTIL}', `'${until.toISOString().replace('T', ' ').slice(0, 19)}'`) + " WITH TIMEZONE 'UTC'";
+  // 3つめの引数に証拠のidを書くと、その証拠だけを取り直して、今の缶詰に差し込む（例：node capture.js 3 deploy）
+  const only = process.argv[3] ? process.argv[3].split(',') : null;
+  const file = path.join(__dirname, '..', 'docs', 'data', `case${no}.json`);
+  if (only) { const old = JSON.parse(fs.readFileSync(file, 'utf8')); out.since = old.since; out.until = old.until; out.evidence = old.evidence; }
+  const sinceD = new Date(out.since), untilD = new Date(out.until);
+  for (const e of EVIDENCE.filter((x) => !only || only.includes(x.id))) {
+    const q = e.nrql.replace('{SINCE}', `'${sinceD.toISOString().replace('T', ' ').slice(0, 19)}'`).replace('{UNTIL}', `'${untilD.toISOString().replace('T', ' ').slice(0, 19)}'`) + " WITH TIMEZONE 'UTC'";
     try {
       const rows = clean(await nrql(q));
-      out.evidence.push({ id: e.id, title: e.title, chart: e.chart, nrql: q, results: rows });
+      const card = { id: e.id, title: e.title, chart: e.chart, nrql: q, results: rows };
+      const at = out.evidence.findIndex((x) => x.id === e.id);
+      if (at >= 0) out.evidence[at] = card; else out.evidence.push(card);
       console.log('ok ', e.id, rows.length);
     } catch (err) { console.log('NG ', e.id, err.message); }
   }

@@ -56,7 +56,7 @@
         "errbyversion"
       ],
       "answer": "1.4.2を出した直後から、クーポン欄の無い注文で TypeError が出ていた。",
-      "howto": "Errors Inbox でエラーを開き、appVersion で分けると 1.4.2 だけに出ている。デプロイの記録の時刻とエラーの増え始めが重なる。"
+      "howto": "Errors Inbox でエラーを開き、appVersion で分けると 1.4.2 だけに出ている。変更の追跡（Change Tracking）のマーカーの時刻とエラーの増え始めが重なる。"
     },
     {
       "no": 5,

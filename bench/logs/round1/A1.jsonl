@@ -1,0 +1,16 @@
+{"t":"2026-11-29T06:47:36.063Z","kind":"nrql","q":"SELECT average(duration), percentile(duration,95), count(*) FROM Transaction WHERE appName='yakitate-bakery' FACET name TIMESERIES 5 minutes LIMIT 5 SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":30}
+{"t":"2026-11-29T06:47:36.814Z","kind":"nrql","q":"SHOW EVENT TYPES SINCE 1 day ago","rows":30}
+{"t":"2026-11-29T06:47:40.655Z","kind":"nrql","q":"SELECT * FROM BakeryBatch, BakeryDeploy LIMIT 20 SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":20}
+{"t":"2026-11-29T06:47:41.504Z","kind":"nrql","q":"SELECT average(duration), count(*) FROM Span WHERE appName='yakitate-bakery' FACET name, db.statement LIMIT 10 SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":10}
+{"t":"2026-11-29T06:47:45.704Z","kind":"nrql","q":"SELECT count(*), min(timestamp), max(timestamp) FROM BakeryBatch SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":1}
+{"t":"2026-11-29T06:47:46.450Z","kind":"nrql","q":"SELECT * FROM BakeryDeploy SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC' LIMIT 5","rows":0}
+{"t":"2026-11-29T06:47:47.233Z","kind":"nrql","q":"SELECT average(duration) FROM Span WHERE name='DB stock.select' TIMESERIES 2 minutes SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":25}
+{"t":"2026-11-29T06:47:51.161Z","kind":"accuse","case":1,"suspect":"夜の処理","why":"DB stock.selectだけが0秒から約2秒に遅くなった03:07〜03:37(JST)は、BakeryBatchのsales_summaryジョブが動いていた時間帯と重なり、デプロイ記録や外部API(charge)の遅延はなかった","ok":false}
+{"t":"2026-11-29T06:47:55.769Z","kind":"nrql","q":"SELECT count(*) FROM Log FACET message LIMIT 20 SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":3}
+{"t":"2026-11-29T06:47:56.550Z","kind":"nrql","q":"SELECT count(*) FROM TransactionError FACET error.message SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":0}
+{"t":"2026-11-29T06:47:57.430Z","kind":"nrql","q":"SELECT * FROM Span WHERE name='DB stock.select' LIMIT 4 SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":4}
+{"t":"2026-11-29T06:48:02.000Z","kind":"nrql","q":"SELECT * FROM Transaction WHERE name LIKE '%order' AND duration>1 LIMIT 3 SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":3}
+{"t":"2026-11-29T06:48:02.730Z","kind":"nrql","q":"SELECT * FROM Log WHERE message LIKE '注文%' LIMIT 3 SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":3}
+{"t":"2026-11-29T06:48:06.530Z","kind":"nrql","q":"SELECT count(*), average(duration) FROM Transaction WHERE name LIKE '%order' FACET appVersion, productId SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":5}
+{"t":"2026-11-29T06:48:07.389Z","kind":"nrql","q":"SELECT count(*) FROM Transaction WHERE name LIKE '%order' FACET appVersion TIMESERIES 5 minutes SINCE '2026-11-28 17:53:52' UNTIL '2026-11-28 18:43:52' WITH TIMEZONE 'UTC'","rows":10}
+{"t":"2026-11-29T06:48:11.610Z","kind":"accuse","case":1,"suspect":"DB","why":"stock.selectのスパンだけが03:07〜03:37(JST)に約0秒から約2秒へ遅くなり、デプロイ・外部API・バッチの周期・データの偏りでは説明がつかない","ok":true}

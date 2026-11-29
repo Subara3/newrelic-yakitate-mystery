@@ -1,0 +1,9 @@
+{"t":"2026-11-29T06:48:05.303Z","kind":"nrql","q":"SELECT count(*), percentage(count(*), WHERE error IS true) FROM Transaction WHERE appName='yakitate-bakery' FACET name SINCE '2026-11-28 18:34:18' UNTIL '2026-11-28 19:24:18' WITH TIMEZONE 'UTC'","rows":3}
+{"t":"2026-11-29T06:48:06.286Z","kind":"nrql","q":"SELECT count(*) FROM TransactionError WHERE appName='yakitate-bakery' FACET error.message, transactionName SINCE '2026-11-28 18:34:18' UNTIL '2026-11-28 19:24:18' WITH TIMEZONE 'UTC'","rows":1}
+{"t":"2026-11-29T06:48:07.027Z","kind":"nrql","q":"SHOW EVENT TYPES SINCE 1 day ago","rows":30}
+{"t":"2026-11-29T06:48:10.738Z","kind":"nrql","q":"SELECT * FROM BakeryDeploy SINCE '2026-11-28 18:34:18' UNTIL '2026-11-28 19:24:18' WITH TIMEZONE 'UTC' LIMIT 10","rows":2}
+{"t":"2026-11-29T06:48:11.558Z","kind":"nrql","q":"SELECT * FROM BakeryBatch SINCE '2026-11-28 18:34:18' UNTIL '2026-11-28 19:24:18' WITH TIMEZONE 'UTC' LIMIT 10","rows":10}
+{"t":"2026-11-29T06:48:12.375Z","kind":"nrql","q":"SELECT count(*) FROM TransactionError WHERE appName='yakitate-bakery' TIMESERIES 5 minutes SINCE '2026-11-28 18:34:18' UNTIL '2026-11-28 19:24:18' WITH TIMEZONE 'UTC'","rows":10}
+{"t":"2026-11-29T06:48:13.141Z","kind":"nrql","q":"SELECT * FROM TransactionError WHERE appName='yakitate-bakery' LIMIT 3 SINCE '2026-11-28 18:34:18' UNTIL '2026-11-28 19:24:18' WITH TIMEZONE 'UTC'","rows":3}
+{"t":"2026-11-29T06:48:16.629Z","kind":"nrql","q":"SELECT count(*) FROM Transaction WHERE appName='yakitate-bakery' AND name LIKE '%order' FACET appVersion, productId, error SINCE '2026-11-28 18:34:18' UNTIL '2026-11-28 19:24:18' WITH TIMEZONE 'UTC' LIMIT 50","rows":15}
+{"t":"2026-11-29T06:48:19.036Z","kind":"accuse","case":3,"suspect":"デプロイ","why":"v1.4.2のデプロイ(03:49 JST)の直後から全商品のPOST /orderで TypeError(reading 'rate') が出始め、1.4.1では発生していない","ok":true}

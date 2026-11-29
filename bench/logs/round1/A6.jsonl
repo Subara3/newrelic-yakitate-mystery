@@ -1,0 +1,7 @@
+{"t":"2026-11-29T06:48:05.093Z","kind":"nrql","q":"SELECT count(*) FROM Transaction FACET name, httpResponseCode SINCE '2026-11-29 03:31:36' UNTIL '2026-11-29 04:21:36' WITH TIMEZONE 'UTC' LIMIT 50","rows":3}
+{"t":"2026-11-29T06:48:05.928Z","kind":"nrql","q":"SELECT count(*) FROM TransactionError FACET error.message, transactionName SINCE '2026-11-29 03:31:36' UNTIL '2026-11-29 04:21:36' WITH TIMEZONE 'UTC' LIMIT 20","rows":1}
+{"t":"2026-11-29T06:48:06.694Z","kind":"nrql","q":"SHOW EVENT TYPES SINCE 1 day ago","rows":30}
+{"t":"2026-11-29T06:48:10.716Z","kind":"nrql","q":"SELECT * FROM BakeryDeploy, BakeryBatch SINCE 1 day ago LIMIT 10","rows":10}
+{"t":"2026-11-29T06:48:11.744Z","kind":"nrql","q":"SELECT count(*) FROM TransactionError FACET request.parameters.item, request.parameters.name SINCE '2026-11-29 03:31:36' UNTIL '2026-11-29 04:21:36' WITH TIMEZONE 'UTC' LIMIT 20","rows":0}
+{"t":"2026-11-29T06:48:12.559Z","kind":"nrql","q":"SELECT * FROM Log WHERE level != 'info' SINCE '2026-11-29 03:31:36' UNTIL '2026-11-29 04:21:36' WITH TIMEZONE 'UTC' LIMIT 5","rows":5}
+{"t":"2026-11-29T06:48:14.976Z","kind":"accuse","case":6,"suspect":"データ","why":"POST /orderのエラーは全てproductId=anpanで、'商品名に使えない文字があります'という商品データ起因のメッセージ","ok":true}

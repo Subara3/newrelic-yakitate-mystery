@@ -1,0 +1,9 @@
+{"t":"2026-11-29T06:50:33.328Z","kind":"nrql","q":"SELECT average(duration), percentile(duration,95), count(*) FROM Transaction WHERE appName='yakitate-bakery' FACET name SINCE '2026-11-29 05:44:21' UNTIL '2026-11-29 06:39:21' WITH TIMEZONE 'UTC'","rows":3}
+{"t":"2026-11-29T06:50:34.162Z","kind":"nrql","q":"SHOW EVENT TYPES SINCE 1 day ago","rows":30}
+{"t":"2026-11-29T06:50:38.410Z","kind":"nrql","q":"SELECT * FROM BakeryBatch, BakeryDeploy LIMIT 20 SINCE '2026-11-29 05:44:21' UNTIL '2026-11-29 06:39:21' WITH TIMEZONE 'UTC'","rows":20}
+{"t":"2026-11-29T06:50:39.355Z","kind":"nrql","q":"SELECT count(*), average(duration) FROM Transaction WHERE appName='yakitate-bakery' AND name LIKE '%order' FACET cases(WHERE duration>1 AS slow, WHERE duration<=1 AS fast) TIMESERIES 5 minutes SINCE '2026-11-29 05:44:21' UNTIL '2026-11-29 06:39:21' WITH TIMEZONE 'UTC'","rows":22}
+{"t":"2026-11-29T06:50:43.206Z","kind":"nrql","q":"SELECT count(*) FROM BakeryBatch FACET job SINCE '2026-11-29 05:44:21' UNTIL '2026-11-29 06:39:21' WITH TIMEZONE 'UTC'","rows":1}
+{"t":"2026-11-29T06:50:44.061Z","kind":"nrql","q":"SELECT count(*) FROM BakeryDeploy SINCE '2026-11-29 05:44:21' UNTIL '2026-11-29 06:39:21' WITH TIMEZONE 'UTC'","rows":1}
+{"t":"2026-11-29T06:50:44.976Z","kind":"nrql","q":"SELECT count(*) FROM Log WHERE app='yakitate-bakery' FACET message LIMIT 10 SINCE '2026-11-29 05:44:21' UNTIL '2026-11-29 06:39:21' WITH TIMEZONE 'UTC'","rows":5}
+{"t":"2026-11-29T06:50:48.693Z","kind":"nrql","q":"SELECT message FROM Log WHERE app='yakitate-bakery' AND message LIKE '在庫%' LIMIT 20 SINCE '2026-11-29 05:44:21' UNTIL '2026-11-29 06:39:21' WITH TIMEZONE 'UTC'","rows":16}
+{"t":"2026-11-29T06:50:51.401Z","kind":"accuse","case":7,"suspect":"定期処理","why":"約10分おきの在庫全件チェックの実行時間帯だけ POST /order が2〜3秒に遅くなり、それ以外は0.1秒前後","ok":true}

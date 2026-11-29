@@ -1,0 +1,17 @@
+{"t":"2026-11-29T06:48:04.724Z","kind":"nrql","q":"SELECT count(*), average(duration), percentile(duration,95) FROM Transaction WHERE appName='yakitate-bakery' FACET name TIMESERIES 5 minutes SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":30}
+{"t":"2026-11-29T06:48:05.488Z","kind":"nrql","q":"SHOW EVENT TYPES SINCE 1 day ago","rows":30}
+{"t":"2026-11-29T06:48:09.042Z","kind":"nrql","q":"SELECT * FROM BakeryBatch LIMIT 30 SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":10}
+{"t":"2026-11-29T06:48:09.744Z","kind":"nrql","q":"SELECT * FROM BakeryDeploy LIMIT 10 SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":0}
+{"t":"2026-11-29T06:48:10.556Z","kind":"nrql","q":"SELECT count(*) FROM TransactionError FACET error.message SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":0}
+{"t":"2026-11-29T06:48:11.437Z","kind":"nrql","q":"SELECT count(*) FROM Log FACET level, message LIMIT 20 SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":3}
+{"t":"2026-11-29T06:48:16.658Z","kind":"nrql","q":"SELECT * FROM BakeryDeploy LIMIT 10 SINCE 1 day ago","rows":2}
+{"t":"2026-11-29T06:48:17.528Z","kind":"nrql","q":"SELECT count(*), latest(timestamp) FROM BakeryBatch FACET job, ok SINCE 1 day ago","rows":1}
+{"t":"2026-11-29T06:48:18.395Z","kind":"nrql","q":"SELECT uniqueCount(host), count(*) FROM Transaction FACET host, appId SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":1}
+{"t":"2026-11-29T06:48:19.264Z","kind":"nrql","q":"SELECT count(*) FROM Log WHERE message LIKE '%集計%' FACET message SINCE 1 day ago","rows":1}
+{"t":"2026-11-29T06:48:24.115Z","kind":"nrql","q":"SELECT count(*) FROM Span FACET name, category SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":10}
+{"t":"2026-11-29T06:48:24.945Z","kind":"nrql","q":"SELECT * FROM Transaction WHERE name LIKE '%order' LIMIT 2 SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":2}
+{"t":"2026-11-29T06:48:25.776Z","kind":"nrql","q":"SELECT count(*) FROM Log TIMESERIES 5 minutes FACET message SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":30}
+{"t":"2026-11-29T06:48:30.125Z","kind":"nrql","q":"SELECT min(orderNo), max(orderNo), count(*) FROM Transaction WHERE name LIKE '%order' TIMESERIES 5 minutes SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":10}
+{"t":"2026-11-29T06:48:30.957Z","kind":"nrql","q":"SELECT count(*) FROM Transaction WHERE name LIKE '%order' FACET customer, productId SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC' LIMIT 5","rows":5}
+{"t":"2026-11-29T06:48:35.343Z","kind":"nrql","q":"SELECT count(*) FROM BakeryBatch TIMESERIES 5 minutes SINCE '2026-11-29 04:58:04' UNTIL '2026-11-29 05:48:04' WITH TIMEZONE 'UTC'","rows":10}
+{"t":"2026-11-29T06:48:38.094Z","kind":"accuse","case":5,"suspect":"夜の処理","why":"売上集計バッチ(BakeryBatch sales_summary)が14:11〜14:43JSTの約30分間1件も実行されず、集計が届かなかった","ok":true}

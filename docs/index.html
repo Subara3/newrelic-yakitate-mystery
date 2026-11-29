@@ -316,7 +316,7 @@ const SUS_ICON = {
   'DB': '<path d="M14 14c0-5 28-5 28 0v28c0 5-28 5-28 0z" fill="#55627f"/><ellipse cx="28" cy="14" rx="14" ry="5" fill="#8c98b5"/><path d="M14 24c0 5 28 5 28 0M14 33c0 5 28 5 28 0" stroke="#cfd6ea" stroke-width="2" fill="none"/>',
   '外部API': '<rect x="8" y="16" width="40" height="26" rx="4" fill="#1f6fd0"/><rect x="8" y="22" width="40" height="6" fill="#0d1326"/><rect x="14" y="33" width="14" height="4" fill="#ffe9a8"/>',
   'デプロイ': '<rect x="6" y="20" width="28" height="18" fill="#c8382a"/><path d="M34 26h10l6 7v5h-16z" fill="#e5553f"/><circle cx="16" cy="40" r="5" fill="#2a1d12"/><circle cx="42" cy="40" r="5" fill="#2a1d12"/>',
-  '夜の処理': '<path d="M36 10a18 18 0 1 0 10 28a15 15 0 0 1-10-28z" fill="#ffc46b"/><circle cx="14" cy="16" r="2" fill="#55627f"/><circle cx="20" cy="42" r="1.5" fill="#55627f"/>',
+  '定期処理': '<circle cx="28" cy="28" r="18" fill="#fffdf5" stroke="#55627f" stroke-width="4"/><path d="M28 17v11l8 5" stroke="#c8382a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M44 12l6-3M12 12l-6-3" stroke="#55627f" stroke-width="3" stroke-linecap="round"/>',
   'データ': '<rect x="10" y="10" width="36" height="36" rx="4" fill="#fff" stroke="#55627f" stroke-width="3"/><text x="28" y="36" font-size="22" text-anchor="middle" fill="#c8382a">?#</text>',
   'そのほか': '<circle cx="28" cy="28" r="18" fill="#55627f"/><text x="28" y="37" font-size="26" text-anchor="middle" fill="#ffe9a8">?</text>',
 };
@@ -424,9 +424,12 @@ ${catalog}
   const tools = [{ name: 'show_evidence', description: '証拠を証拠ボードに貼る', input_schema: { type: 'object', properties: { ids: { type: 'array', items: { type: 'string', enum: CAN.evidence.map((e) => e.id) }, maxItems: 2 } }, required: ['ids'] } }];
   const messages = [...S.history, { role: 'user', content: text }];
   const a = await claude({ system, tools, tool_choice: { type: 'tool', name: 'show_evidence' }, messages });
-  const tu = a.content.find((c) => c.type === 'tool_use'); const ids = tu?.input?.ids || [];
-  const results = ids.map((id) => { const e = CAN.evidence.find((x) => x.id === id); return { id, title: e.title, results: e.results.slice(0, 40).map(forTrace) }; });
-  const b = await claude({ system, tools, tool_choice: { type: 'none' }, messages: [...messages, { role: 'assistant', content: a.content }, { role: 'user', content: [{ type: 'tool_result', tool_use_id: tu.id, content: JSON.stringify(results) }] }] });
+  // 道具は1回の答えで何度か呼ばれることがある。呼ばれた分すべてに結果を返す
+  const tus = a.content.filter((c) => c.type === 'tool_use');
+  const pack = (list) => list.filter((id) => CAN.evidence.some((x) => x.id === id)).map((id) => { const e = CAN.evidence.find((x) => x.id === id); return { id, title: e.title, results: e.results.slice(0, 40).map(forTrace) }; });
+  const ids = [...new Set(tus.flatMap((t) => t.input?.ids || []))].slice(0, 3);
+  const b = await claude({ system, tools, tool_choice: { type: 'none' }, messages: [...messages, { role: 'assistant', content: a.content },
+    { role: 'user', content: tus.map((t) => ({ type: 'tool_result', tool_use_id: t.id, content: JSON.stringify(pack(t.input?.ids || [])) })) }] });
   const said = b.content.filter((c) => c.type === 'text').map((c) => c.text).join('').trim() || '証拠を貼りました！';
   S.history.push({ role: 'user', content: text }, { role: 'assistant', content: said });
   return { ids, text: said };

@@ -1,0 +1,7 @@
+{"t":"2026-11-29T06:48:33.288Z","kind":"ask","q":"何時ごろからおかしい？どこで時間がかかってる？","ids":["resp1m","spans"],"usage":{"calls":2,"input":3207,"output":123}}
+{"t":"2026-11-29T06:48:41.982Z","kind":"ask","q":"03:08の直前にデプロイや設定変更はあった？","ids":["deploy"],"usage":{"calls":2,"input":2384,"output":97}}
+{"t":"2026-11-29T06:48:44.118Z","kind":"ask","q":"夜の定期処理やバッチは動いてた？","ids":["batch"],"usage":{"calls":2,"input":2771,"output":121}}
+{"t":"2026-11-29T06:48:46.572Z","kind":"accuse","case":1,"suspect":"夜の処理","why":"03:08から03:37だけ在庫確認が遅くなり、同じ時間帯に売上集計バッチが動いていてデプロイ記録はないため","ok":false}
+{"t":"2026-11-29T06:48:52.140Z","kind":"ask","q":"遅い在庫確認(stock.select)は、特定の商品や条件のときだけ遅い？すべての注文で遅い？","ids":["errbyproduct","byproduct"],"usage":{"calls":2,"input":3004,"output":211}}
+{"t":"2026-11-29T06:48:54.556Z","kind":"ask","q":"売上集計は在庫テーブルを触っている？集計の実行時間や終了時刻は？","ids":["batch","db"],"usage":{"calls":2,"input":4784,"output":194}}
+{"t":"2026-11-29T06:48:58.693Z","kind":"accuse","case":1,"suspect":"DB","why":"orders.insertや決済は正常で在庫確認(stock.select)だけが03:07から03:37の間、約25msから約1900msに遅くなっているため","ok":true}

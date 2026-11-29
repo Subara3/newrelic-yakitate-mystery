@@ -9,10 +9,10 @@ fs.mkdirSync(path.dirname(STATE), { recursive: true }); fs.mkdirSync(CASES, { re
 
 const BOOK = {
   1: { flags: { slowdb: true }, report: '注文の画面が遅い、とお客さんから電話が来ています', culprit: 'DB', answer: '在庫の表の索引が消されていて、在庫を見る問い合わせ（DB stock.select）だけが遅くなっていた' },
-  3: { flags: { baddeploy: true, version: '1.4.2' }, report: '昼すぎから、注文でエラーが出るようになりました', culprit: 'デプロイ', answer: '1.4.2を出した直後から、クーポン欄の無い注文で TypeError が出ていた', deploy: '1.4.2' },
-  5: { flags: { batchstopped: true }, report: '朝の売上の集計が、今日は届いていません', culprit: '夜の処理', answer: '売上の集計（BakeryBatch）が、ある時刻から1件も記録されていない。エラーは出ていない' },
-  6: { flags: { emoji: true }, report: '朝から、あんぱんだけ買えないと電話が来ています', culprit: 'データ', answer: '商品名を「あんぱん🫘」に変えたら、絵文字を保存できない古い列のせいで、あんぱんの注文だけ保存に失敗していた' },
-  7: { flags: { elevenmin: true }, report: 'ときどき、注文の画面がやけに遅いことがあるそうです', culprit: 'そのほか', answer: '11分おきに動く在庫の全件チェックが同期で重く、毎時ゾロ目の分（11分、22分…）だけ応答が遅れていた' },
+  3: { flags: { baddeploy: true, version: '1.4.2' }, report: 'さっきから、注文でエラーが出るようになりました', culprit: 'デプロイ', answer: '1.4.2を出した直後から、クーポン欄の無い注文で TypeError が出ていた', deploy: '1.4.2' },
+  5: { flags: { batchstopped: true }, report: '売上の集計が、今日はまだ届いていません', culprit: '定期処理', answer: '売上の集計（BakeryBatch）が、ある時刻から1件も記録されていない。エラーは出ていない' },
+  6: { flags: { emoji: true }, report: 'あんぱんだけ買えない、と電話が何本も来ています', culprit: 'データ', answer: '商品名を「あんぱん🫘」に変えたら、絵文字を保存できない古い列のせいで、あんぱんの注文だけ保存に失敗していた' },
+  7: { flags: { elevenmin: true }, report: 'ときどき、注文の画面がやけに遅いことがあるそうです', culprit: '定期処理', answer: '11分おきに動く在庫の全件チェックが同期で重く、毎時ゾロ目の分（11分、22分…）だけ応答が遅れていた' },
 };
 
 const arg = process.argv[2];

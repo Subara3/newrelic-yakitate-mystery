@@ -1,0 +1,100 @@
+{
+  "suspects": [
+    {
+      "id": "DB",
+      "label": "データベース",
+      "icon": "🗄️"
+    },
+    {
+      "id": "外部API",
+      "label": "支払いAPI",
+      "icon": "💳"
+    },
+    {
+      "id": "デプロイ",
+      "label": "デプロイ",
+      "icon": "🚚"
+    },
+    {
+      "id": "夜の処理",
+      "label": "夜の処理",
+      "icon": "🌙"
+    },
+    {
+      "id": "データ",
+      "label": "おかしなデータ",
+      "icon": "🔣"
+    },
+    {
+      "id": "そのほか",
+      "label": "そのほか",
+      "icon": "❓"
+    }
+  ],
+  "cases": [
+    {
+      "no": 1,
+      "title": "注文の画面が遅い",
+      "report": "注文の画面が遅い、とお客さんから電話が来ています",
+      "level": "入門",
+      "culprit": "DB",
+      "decisive": [
+        "db",
+        "spans"
+      ],
+      "answer": "在庫の表の索引が消されていて、在庫を見る問い合わせ（DB stock.select）だけが遅くなっていた。",
+      "howto": "APM & Services → yakitate-bakery → Transactions で POST /order を開き、内訳（Breakdown）で DB stock.select の時間だけが伸びているのを見る。"
+    },
+    {
+      "no": 3,
+      "title": "昼すぎからエラーだらけ",
+      "report": "昼すぎから、注文でエラーが出るようになりました",
+      "level": "入門",
+      "culprit": "デプロイ",
+      "decisive": [
+        "deploy",
+        "errbyversion"
+      ],
+      "answer": "1.4.2を出した直後から、クーポン欄の無い注文で TypeError が出ていた。",
+      "howto": "Errors Inbox でエラーを開き、appVersion で分けると 1.4.2 だけに出ている。デプロイの記録の時刻とエラーの増え始めが重なる。"
+    },
+    {
+      "no": 5,
+      "title": "売上の集計が届かない",
+      "report": "朝の売上の集計が、今日は届いていません",
+      "level": "中級",
+      "culprit": "夜の処理",
+      "decisive": [
+        "batch"
+      ],
+      "answer": "売上の集計（BakeryBatch）が、ある時刻から1件も記録されていない。エラーは1件も出ていない。",
+      "howto": "Query your data で FROM BakeryBatch SELECT count(*) TIMESERIES。途中から0が続く。エラーが無いので、エラーの画面をいくら見ても見つからない。"
+    },
+    {
+      "no": 6,
+      "title": "あんぱんだけ買えない",
+      "report": "朝から、あんぱんだけ買えないと電話が来ています",
+      "level": "変",
+      "culprit": "データ",
+      "decisive": [
+        "errbyproduct",
+        "byproduct"
+      ],
+      "answer": "商品名を「あんぱん🫘」に変えたら、絵文字を保存できない古い列のせいで、あんぱんの注文だけ保存に失敗していた。",
+      "howto": "Errors Inbox でエラーを productId で分けると anpan に集まる。エラーの中身に「使えない文字」とある。"
+    },
+    {
+      "no": 7,
+      "title": "ときどき、やけに遅い",
+      "report": "ときどき、注文の画面がやけに遅いことがあるそうです",
+      "level": "変",
+      "culprit": "そのほか",
+      "decisive": [
+        "resp1m",
+        "logwarn"
+      ],
+      "answer": "11分おきに動く在庫の全件チェックが、動いているあいだ在庫の表を待たせていた。毎時ゾロ目の分（11分、22分…）だけ、在庫を見る問い合わせが遅くなっていた。",
+      "howto": "応答時間を1分きざみの最大で見ると、とがった山が11分おきに出る。同じ時刻に「在庫の全件チェックを始めました」の警告ログがある。"
+    }
+  ]
+}

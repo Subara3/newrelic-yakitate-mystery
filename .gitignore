@@ -1,0 +1,6 @@
+node_modules/
+.env
+state/
+*.log
+bakery/cases/
+bakery/redo*.sh
